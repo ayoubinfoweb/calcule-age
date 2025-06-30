@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>age calculaitor</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title">موقع لحساب العمر </h1>
+        <p>سنة الازدياد</p>
+        <input type="number" id="dn">
+        <p>السنة الحالية</p>
+        <input type="number" id="dna" >
+    </div>
+
+
+    <div class="login">
+        <br>
+        <br>
+        <h1 id="resultat" class="resultat"></h1>
+        <h1 id="ds"></h1>
+    </div>
+
+
+    <div class="Groupeage">
+        <input type="button" value="<" class="gauche" id="gauche">
+        <div>
+            <img src="les image/1.jpg" class="img" id="photo">
+            <br>
+            <a href="page1.html" id="href" class="text">
+            <button id="new" type="button " class="button" id="text" >رضيع</button>
+            </a>
+        </div>
+        <input type="button" value=">" class="droite" id="droite">
+    </div>
+
+ 
+
+
+
+    <script src="jquery-3.7.1.js"></script>
+</body>
+<script>
+alert("املئ سنة الازدياد اولا ثم  السنة الحالية الازدياد ✔ ")    
+$(document).ready(function () {
+    const images = [
+        "les image/1.jpg", "les image/2.jpg", "les image/3.jpg",
+        "les image/4.jpg", "les image/5.jpg", "les image/6.jpg",
+        "les image/7.jpg", "les image/8.jpg", "les image/9.jpg",
+        "les image/10.jpg"
+    ];
+
+    const pages = [
+        "page1.html", "page2.html", "page3.html", "page4.html",
+        "page5.html", "page6.html", "page7.html", "page8.html",
+        "page9.html", "page10.html"
+    ];
+
+    const mots = [
+        "رضيع", "طفل", "مرحلة ما قبل المراهقة", "مرحلة بداية المراهقة",
+        "مرحلة المراهقة", "مرحلة الشباب", "مرحلة النضج",
+        "مرحلة منتصف العمر", "كبار السن", "مرحلة الشيخوخة"
+    ];
+
+    let index = 0;
+
+    function updateAll() {
+        $('#photo').attr('src', images[index]);
+        $('#href').attr('href', pages[index]);
+        $('#new').text(mots[index]);
+    }
+
+    $('#gauche').on('click', function () {
+        index = (index - 1 + images.length) % images.length;
+        updateAll();
+    });
+
+    $('#droite').on('click', function () {
+        index = (index + 1) % images.length;
+        updateAll();
+    });
+
+    $('#dn, #dna').on('keyup', function () {
+        let yearBirth = $('#dn').val();
+        let currentYear = $('#dna').val();
+
+        if (!(yearBirth.length === 4 && currentYear.length === 4)) {
+            $('#resultat').text('');
+            $('#ds').text('');
+            return;
+        }
+
+        let age = parseInt(currentYear) - parseInt(yearBirth);
+        $('#resultat').text("عمرك الحالي هو : " + age + " سنة");
+         alert("اختر  فئتك العمرية  المناسبة لتعرف اكثر عنعها👌");
+         alert("الاختايارات اسفل الموقع👀");
+
+        if (age <= 0) {
+            $('#ds').text("لم تولد بعد");
+        } else if (age < 1) {
+            $('#ds').text("رضيع");
+            index = 0;
+        } else if (age < 9) {
+            $('#ds').text("طفل");
+            index = 1;
+        } else if (age < 13) {
+            $('#ds').text("مرحلة ما قبل المراهقة");
+            index = 2;
+        } else if (age < 16) {
+            $('#ds').text("مرحلة بداية المراهقة");
+            index = 3;
+        } else if (age < 20) {
+            $('#ds').text("مرحلة المراهقة");
+            index = 4;
+        } else if (age < 30) {
+            $('#ds').text("مرحلة الشباب");
+            index = 5;
+        } else if (age < 40) {
+            $('#ds').text("مرحلة النضج");
+            index = 6;
+        } else if (age < 60) {
+            $('#ds').text("مرحلة منتصف العمر");
+            index = 7;
+        } else if (age < 75) {
+            $('#ds').text("كبار السن");
+            index = 8;
+        } else {
+            $('#ds').text("مرحلة الشيخوخة");
+            index = 9;
+        }
+
+        updateAll();
+    });
+});
+</script>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <a href="../index.html"></a>
+
+    <a href="index.html" id="href" class="text">
+        <button id="new" type="button " class="button" id="text">الرجوع الى الصفحة الرئيسية</button>
+    </a>
+    <br>
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Document</title>
+    </head>
+
+    <body>
+        <a href="../index.html"></a>
+        <div class="Groupeage">
+            <input type="button" value="<" id="droite" class="droite">
+            <img src="cap/13.jpg" id="img">
+            <input type="button" value=">" id="gauche" class="gauche">
+        </div>
+        <script src="jquery-3.7.1.js"></script>
+
+        <script>
+            $(document).ready(function () {
+                const image = [
+                    "cap/13.jpg", "cap/14.jpg", "cap/15.jpg",
+                    "cap/16.jpg", "cap/17.jpg", "cap/18.jpg", "cap/19.jpg"];
+                let index = 0;
+
+
+                function updateAll() {
+                    $("#img").attr('src', image[index]);
+                }
+
+
+                $("#gauche").on("click", function () {
+                    index = (index - 1 + image.length) % image.length;
+                    updateAll();
+                });
+
+                $("#droite").on("click", function () {
+                    index = (index + 1) % image.length;
+                    updateAll();
+
+                });
+            });
+
+            $("#img").css("border-radius", "20px")
+
+        </script>
+
+
+    </body>
+
+
+
+
+
+
+
+    </html>
+</body>
+
+</html>

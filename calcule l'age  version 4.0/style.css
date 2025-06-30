@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    background-color: #f2f2f2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.container {
+    text-align: center;
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.title {
+    color: #1e88e5;
+    margin-bottom: 20px;
+}
+
+input[type="number"] {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 100px;
+    border: 1px solid #ccc;
+}
+
+.login {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.resultat {
+    font-size: 24px;
+    color: #4caf50;
+}
+
+
+.Groupeage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+
+}
+
+.img {
+    width: 200px;
+    height: 200px;
+    border-radius: 10px;
+    box-shadow: 0 0 5px gray;
+}
+
+.gauche,
+.droite {
+    font-size: 24px;
+    padding: 10px 15px;
+    border: none;
+    background-color: #1e88e5;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.gauche:hover,
+.droite:hover {
+    background-color: #1565c0;
+}
+
+#new {
+    margin-top: 10px;
+    padding: 10px 10px;
+    font-size: 18px;
+    border: none;
+    background-color: #4caf50;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#new:hover {
+    background-color: #388e3c;
+}
+
+button {
+    display: block;
+    margin: auto;
+    text-decoration: none;
+}
+
+.text {
+    text-decoration: none;
+
+}
+
+@media (max-width: 600px) {
+    .Groupeage {
+        flex-direction: column;
+    }
+}
